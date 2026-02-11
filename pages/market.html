@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务集市 | Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+    <div id="canvas-container" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; background: radial-gradient(circle at 50% 50%, #1a1a00 0%, #000000 100%);"></div>
+
+    <header class="p-4 border-b border-white/10 flex items-center gap-4 sticky top-0 bg-black/30 backdrop-blur-md z-50">
+        <a href="../index.html" class="text-slate-400 hover:text-white"><i data-lucide="arrow-left"></i></a>
+        <h1 class="text-xl font-bold text-yellow-400">服务集市</h1>
+    </header>
+    
+    <!-- ... Content ... -->
+    <main class="max-w-7xl mx-auto p-6 relative z-10">
+        
+        <!-- Filters -->
+        <div class="flex gap-4 mb-8 overflow-x-auto pb-2">
+            <button class="px-4 py-2 bg-yellow-500 text-black font-bold rounded-lg whitespace-nowrap">全部服务</button>
+            <button class="px-4 py-2 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg whitespace-nowrap transition-colors border border-white/5">AI 定制</button>
+            <button class="px-4 py-2 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg whitespace-nowrap transition-colors border border-white/5">全栈开发</button>
+            <button class="px-4 py-2 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg whitespace-nowrap transition-colors border border-white/5">UI/UX 设计</button>
+            <button class="px-4 py-2 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg whitespace-nowrap transition-colors border border-white/5">数据分析</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            
+            <!-- Card 1 -->
+            <div class="group bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-yellow-500/50 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1">
+                <div class="relative h-48 bg-gradient-to-br from-yellow-900 to-black overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center opacity-60 group-hover:scale-110 transition-transform duration-700"></div>
+                    <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold text-yellow-400 border border-yellow-500/30">
+                        <i data-lucide="star" class="w-3 h-3 inline fill-yellow-400"></i> 4.9
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 rounded-full bg-blue-500 border border-white/20"></div>
+                        <span class="text-xs text-gray-400">@AI_Lab_Studio</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white group-hover:text-yellow-400 transition-colors">企业级私有知识库部署 (RAG)</h3>
+                    <p class="text-sm text-gray-400 mb-4 line-clamp-2">基于 Llama3 或 Qwen 模型，为您搭建安全可控的企业内部 AI 助手，支持 PDF/Word 文档问答。</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <div>
+                            <span class="text-xs text-gray-500">起价</span>
+                            <div class="text-xl font-bold text-yellow-400">¥ 2,999</div>
+                        </div>
+                        <button class="p-2 bg-yellow-500 hover:bg-yellow-400 text-black rounded-lg transition-colors">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="group bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-yellow-500/50 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1">
+                <div class="relative h-48 bg-gradient-to-br from-purple-900 to-black overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center opacity-60 group-hover:scale-110 transition-transform duration-700"></div>
+                    <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold text-yellow-400 border border-yellow-500/30">
+                        <i data-lucide="star" class="w-3 h-3 inline fill-yellow-400"></i> 5.0
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 rounded-full bg-purple-500 border border-white/20"></div>
+                        <span class="text-xs text-gray-400">@CodeMaster</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white group-hover:text-yellow-400 transition-colors">React + Node.js 全栈开发</h3>
+                    <p class="text-sm text-gray-400 mb-4 line-clamp-2">高性能 Web 应用开发，包含后台管理系统、API 接口设计及数据库优化。</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <div>
+                            <span class="text-xs text-gray-500">起价</span>
+                            <div class="text-xl font-bold text-yellow-400">¥ 5,000</div>
+                        </div>
+                        <button class="p-2 bg-yellow-500 hover:bg-yellow-400 text-black rounded-lg transition-colors">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="group bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-yellow-500/50 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1">
+                <div class="relative h-48 bg-gradient-to-br from-pink-900 to-black overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center opacity-60 group-hover:scale-110 transition-transform duration-700"></div>
+                    <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold text-yellow-400 border border-yellow-500/30">
+                        <i data-lucide="star" class="w-3 h-3 inline fill-yellow-400"></i> 4.8
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 rounded-full bg-pink-500 border border-white/20"></div>
+                        <span class="text-xs text-gray-400">@PixelArt_Pro</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white group-hover:text-yellow-400 transition-colors">3D 视觉与动效设计</h3>
+                    <p class="text-sm text-gray-400 mb-4 line-clamp-2">Three.js / WebGL 交互特效定制，为您的网站增添高级感与沉浸式体验。</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <div>
+                            <span class="text-xs text-gray-500">起价</span>
+                            <div class="text-xl font-bold text-yellow-400">¥ 1,500</div>
+                        </div>
+                        <button class="p-2 bg-yellow-500 hover:bg-yellow-400 text-black rounded-lg transition-colors">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="group bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-yellow-500/50 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1">
+                <div class="relative h-48 bg-gradient-to-br from-green-900 to-black overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center opacity-60 group-hover:scale-110 transition-transform duration-700"></div>
+                    <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold text-yellow-400 border border-yellow-500/30">
+                        <i data-lucide="star" class="w-3 h-3 inline fill-yellow-400"></i> 4.7
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 rounded-full bg-green-500 border border-white/20"></div>
+                        <span class="text-xs text-gray-400">@DataWizard</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white group-hover:text-yellow-400 transition-colors">商业数据分析与可视化</h3>
+                    <p class="text-sm text-gray-400 mb-4 line-clamp-2">Python 数据清洗、挖掘，生成专业的 BI 仪表盘与分析报告。</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5">
+                        <div>
+                            <span class="text-xs text-gray-500">起价</span>
+                            <div class="text-xl font-bold text-yellow-400">¥ 800</div>
+                        </div>
+                        <button class="p-2 bg-yellow-500 hover:bg-yellow-400 text-black rounded-lg transition-colors">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../js/market-visuals.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

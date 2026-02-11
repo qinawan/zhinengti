@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>讨论社区 | Community</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: "#050505",
+                        neon: "#00f3ff",
+                        neonGreen: "#4ade80",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000000 100%);
+        }
+        .glass-panel {
+            background: rgba(15, 15, 25, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(74, 222, 128, 0.1);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .glass-panel:hover {
+            background: rgba(20, 30, 20, 0.6);
+            border-color: rgba(74, 222, 128, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px -10px rgba(74, 222, 128, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative overflow-hidden">
+
+    <!-- 3D Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Header -->
+    <header class="p-4 border-b border-white/10 flex items-center gap-4 sticky top-0 bg-black/30 backdrop-blur-md z-50">
+        <a href="../index.html" class="flex items-center gap-2 text-white/70 hover:text-neonGreen transition-colors group">
+            <i data-lucide="arrow-left" class="group-hover:-translate-x-1 transition-transform"></i>
+            <span>返回主页</span>
+        </a>
+        <div class="h-6 w-px bg-white/10 mx-2"></div>
+        <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-neonGreen to-emerald-500">极客社区</h1>
+        
+        <div class="flex-1"></div>
+        
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400 mr-8">
+            <a href="#" class="text-white hover:text-neonGreen transition-colors">热门推荐</a>
+            <a href="#" class="hover:text-neonGreen transition-colors">最新发布</a>
+            <a href="#" class="hover:text-neonGreen transition-colors">技术问答</a>
+        </div>
+
+        <button class="bg-neonGreen/10 hover:bg-neonGreen/20 border border-neonGreen/30 text-neonGreen px-5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all hover:shadow-[0_0_15px_rgba(74,222,128,0.2)]">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> 发布帖子
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto p-6 md:p-8 grid grid-cols-1 lg:grid-cols-4 gap-8 z-10 relative">
+        
+        <!-- Left Sidebar (Topics) -->
+        <aside class="hidden lg:block space-y-6">
+            <div class="glass-panel p-6 rounded-2xl">
+                <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">热门话题</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between group cursor-pointer">
+                        <span class="text-gray-300 group-hover:text-neonGreen transition-colors"># 人工智能</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-gray-500">2.4k</span>
+                    </div>
+                    <div class="flex items-center justify-between group cursor-pointer">
+                        <span class="text-gray-300 group-hover:text-neonGreen transition-colors"># Web3开发</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-gray-500">1.8k</span>
+                    </div>
+                    <div class="flex items-center justify-between group cursor-pointer">
+                        <span class="text-gray-300 group-hover:text-neonGreen transition-colors"># 赛博朋克UI</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded text-gray-500">956</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-panel p-6 rounded-2xl">
+                <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">活跃用户</h3>
+                <div class="flex -space-x-2">
+                    <div class="w-10 h-10 rounded-full border-2 border-black bg-orange-500"></div>
+                    <div class="w-10 h-10 rounded-full border-2 border-black bg-blue-500"></div>
+                    <div class="w-10 h-10 rounded-full border-2 border-black bg-purple-500"></div>
+                    <div class="w-10 h-10 rounded-full border-2 border-black bg-gray-700 flex items-center justify-center text-xs">+99</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Feed Area -->
+        <div class="lg:col-span-3 space-y-6">
+            
+            <!-- Post 1 -->
+            <div class="glass-panel p-6 rounded-2xl group cursor-pointer relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-neonGreen to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-red-500 shadow-lg"></div>
+                        <div>
+                            <div class="font-bold text-white group-hover:text-neonGreen transition-colors">TechGuru_88</div>
+                            <div class="text-xs text-gray-500 flex items-center gap-1">
+                                <span>2小时前</span> · <span class="text-neonGreen/80">Web3 协议</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="text-gray-500 hover:text-white"><i data-lucide="more-horizontal"></i></button>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-3 leading-tight group-hover:text-neonGreen transition-colors">
+                    关于下一代去中心化即时通讯协议的深度探讨
+                </h2>
+                <p class="text-gray-400 mb-6 leading-relaxed line-clamp-3">
+                    最近在研究 Matrix 协议与 Nostr 的底层架构差异，发现去中心化社交在抗审查性与用户体验之间仍然存在巨大的鸿沟。我尝试构建了一个基于 Rust 的轻量级中继节点...
+                </p>
+
+                <!-- Post Image Grid (Optional) -->
+                <div class="grid grid-cols-2 gap-2 mb-6 opacity-80 group-hover:opacity-100 transition-opacity">
+                    <div class="h-32 bg-white/5 rounded-lg border border-white/5"></div>
+                    <div class="h-32 bg-white/5 rounded-lg border border-white/5"></div>
+                </div>
+
+                <div class="flex items-center gap-6 text-sm text-gray-500 border-t border-white/5 pt-4">
+                    <button class="flex items-center gap-2 hover:text-neonGreen transition-colors">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> 42 评论
+                    </button>
+                    <button class="flex items-center gap-2 hover:text-red-400 transition-colors">
+                        <i data-lucide="heart" class="w-5 h-5"></i> 156 点赞
+                    </button>
+                    <button class="flex items-center gap-2 hover:text-blue-400 transition-colors">
+                        <i data-lucide="share-2" class="w-5 h-5"></i> 分享
+                    </button>
+                </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="glass-panel p-6 rounded-2xl group cursor-pointer relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-blue-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 shadow-lg"></div>
+                        <div>
+                            <div class="font-bold text-white group-hover:text-blue-400 transition-colors">DesignMaster</div>
+                            <div class="text-xs text-gray-500 flex items-center gap-1">
+                                <span>5小时前</span> · <span class="text-blue-400/80">UI/UX 设计</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-3 leading-tight group-hover:text-blue-400 transition-colors">
+                    [开源分享] 一组高设计感的赛博朋克 UI 组件库
+                </h2>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    为了配合最新的 WebGL 粒子特效，我整理了一套基于 Tailwind CSS 的玻璃拟态组件，包含发光按钮、全息卡片和动态边框。完全开源，欢迎自取！
+                </p>
+
+                <div class="flex items-center gap-6 text-sm text-gray-500 border-t border-white/5 pt-4">
+                    <button class="flex items-center gap-2 hover:text-blue-400 transition-colors">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> 18 评论
+                    </button>
+                    <button class="flex items-center gap-2 hover:text-red-400 transition-colors">
+                        <i data-lucide="heart" class="w-5 h-5"></i> 203 点赞
+                    </button>
+                </div>
+            </div>
+
+             <!-- Post 3 (Short) -->
+             <div class="glass-panel p-6 rounded-2xl group cursor-pointer relative overflow-hidden">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 rounded-full bg-purple-500"></div>
+                    <div class="text-sm font-bold text-gray-300">CodeNinja</div>
+                </div>
+                <p class="text-lg text-white mb-4">
+                    有人试过用 Three.js 实现那种几万个粒子的地球效果吗？性能优化有什么建议？我的帧率在移动端掉得很厉害... 😭
+                </p>
+                <div class="flex gap-2">
+                    <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">#前端开发</span>
+                    <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">#WebGL</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../js/community-visuals.js"></script>
+     <script>lucide.createIcons();</script>
+ </body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海外招聘 | Jobs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+    <div id="canvas-container" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; background: radial-gradient(circle at 50% 50%, #1a0d00 0%, #000000 100%);"></div>
+
+    <header class="p-4 border-b border-white/10 flex items-center gap-4 sticky top-0 bg-black/30 backdrop-blur-md z-50">
+        <a href="../index.html" class="text-slate-400 hover:text-white"><i data-lucide="arrow-left"></i></a>
+        <h1 class="text-xl font-bold text-orange-400">全球岗位直聘</h1>
+    </header>
+    <main class="max-w-5xl mx-auto p-6 relative z-10">
+        
+        <!-- Search & Filter -->
+        <div class="flex flex-col md:flex-row gap-4 mb-8">
+            <div class="flex-1 bg-white/5 border border-white/10 rounded-xl p-2 flex items-center">
+                <i data-lucide="search" class="w-5 h-5 text-gray-400 ml-2"></i>
+                <input type="text" placeholder="搜索职位、公司或关键词..." class="bg-transparent border-none outline-none text-white w-full px-4 placeholder-gray-500">
+            </div>
+            <div class="flex gap-2">
+                <button class="px-6 py-3 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl transition-colors shadow-lg shadow-orange-900/30">搜索</button>
+                <button class="px-4 py-3 bg-white/5 border border-white/10 hover:bg-white/10 rounded-xl text-gray-300"><i data-lucide="filter" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+
+        <div class="grid gap-4">
+            
+            <!-- Job Card 1 -->
+            <div class="group bg-white/5 border border-white/10 p-6 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-white/10 hover:border-orange-500/30 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+                <div class="flex gap-5 items-center">
+                    <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+                        <span class="text-2xl font-bold text-gray-800">G</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-white group-hover:text-orange-400 transition-colors">Senior Frontend Engineer</h3>
+                        <div class="text-sm text-gray-400 mt-1 flex items-center gap-2">
+                            <span class="font-medium text-white">Google</span>
+                            <span>·</span>
+                            <span>London, UK</span>
+                            <span class="px-2 py-0.5 bg-green-500/20 text-green-400 text-xs rounded">Hybrid</span>
+                        </div>
+                        <div class="flex gap-2 mt-3">
+                            <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">React</span>
+                            <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">TypeScript</span>
+                            <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">WebGL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 md:mt-0 text-right">
+                    <div class="text-2xl font-bold text-white">£80k - £120k</div>
+                    <div class="text-xs text-gray-500 mb-3">Posted 2 days ago</div>
+                    <button class="px-6 py-2 bg-white/10 hover:bg-orange-500 hover:text-white text-orange-400 border border-orange-500/30 rounded-lg text-sm font-bold transition-all">Easy Apply</button>
+                </div>
+            </div>
+
+            <!-- Job Card 2 -->
+            <div class="group bg-white/5 border border-white/10 p-6 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-white/10 hover:border-orange-500/30 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+                <div class="flex gap-5 items-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+                        <i data-lucide="infinity" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-white group-hover:text-orange-400 transition-colors">AI Research Scientist</h3>
+                        <div class="text-sm text-gray-400 mt-1 flex items-center gap-2">
+                            <span class="font-medium text-white">Meta</span>
+                            <span>·</span>
+                            <span>Menlo Park, USA</span>
+                            <span class="px-2 py-0.5 bg-blue-500/20 text-blue-400 text-xs rounded">On-site</span>
+                        </div>
+                        <div class="flex gap-2 mt-3">
+                            <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">PyTorch</span>
+                            <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">LLM</span>
+                            <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">Python</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 md:mt-0 text-right">
+                    <div class="text-2xl font-bold text-white">$180k - $250k</div>
+                    <div class="text-xs text-gray-500 mb-3">Posted 5 hours ago</div>
+                    <button class="px-6 py-2 bg-white/10 hover:bg-orange-500 hover:text-white text-orange-400 border border-orange-500/30 rounded-lg text-sm font-bold transition-all">Easy Apply</button>
+                </div>
+            </div>
+
+            <!-- Job Card 3 -->
+            <div class="group bg-white/5 border border-white/10 p-6 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center hover:bg-white/10 hover:border-orange-500/30 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+                <div class="flex gap-5 items-center">
+                    <div class="w-16 h-16 bg-black border border-white/20 rounded-xl flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+                        <span class="text-2xl font-bold text-white font-serif">N</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-white group-hover:text-orange-400 transition-colors">Product Designer</h3>
+                        <div class="text-sm text-gray-400 mt-1 flex items-center gap-2">
+                            <span class="font-medium text-white">Notion</span>
+                            <span>·</span>
+                            <span>Remote</span>
+                            <span class="px-2 py-0.5 bg-purple-500/20 text-purple-400 text-xs rounded">Remote</span>
+                        </div>
+                        <div class="flex gap-2 mt-3">
+                            <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">Figma</span>
+                            <span class="text-xs bg-white/5 text-gray-400 px-2 py-1 rounded">Design Systems</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 md:mt-0 text-right">
+                    <div class="text-2xl font-bold text-white">$140k - $190k</div>
+                    <div class="text-xs text-gray-500 mb-3">Posted 1 week ago</div>
+                    <button class="px-6 py-2 bg-white/10 hover:bg-orange-500 hover:text-white text-orange-400 border border-orange-500/30 rounded-lg text-sm font-bold transition-all">Easy Apply</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../js/jobs-visuals.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
